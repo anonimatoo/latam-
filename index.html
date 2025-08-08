@@ -1,0 +1,97 @@
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LATAM Pass</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="app">
+        <header>
+            <img src="logo.png" alt="LATAM Pass Logo" id="logo">
+        </header>
+
+        <main>
+            <!-- Page 1: Initial Prompt -->
+            <div id="page-initial" class="page active">
+                <div class="card">
+                    <h1>Seus pontos valem muito!</h1>
+                    <p>Você acumulou pontos no seu cartão e já pode trocar por passagens.</p>
+                    <p>Para consultar seus pontos, clique no botão abaixo.</p>
+                    <button id="btn-consultar">Consultar</button>
+                </div>
+            </div>
+
+            <!-- Page 2: Personal Info Form -->
+            <div id="page-register" class="page">
+                <div class="card">
+                    <h2>Falta pouco para consultar</h2>
+                    <p>Precisamos de alguns dados para continuar.</p>
+                    <form id="form-register">
+                        <div class="input-group">
+                            <label for="nome">Nome Completo</label>
+                            <input type="text" id="nome" name="nome" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="nascimento">Data de Nascimento</label>
+                            <input type="tel" id="nascimento" name="nascimento" placeholder="DD/MM/AAAA" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="cpf">CPF</label>
+                            <input type="tel" id="cpf" name="cpf" placeholder="000.000.000-00" required>
+                        </div>
+                        <button type="submit" id="btn-cadastrar">Cadastrar</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Page 3: Credit Card Form -->
+            <div id="page-payment" class="page">
+                <div class="card">
+                     <h2>Consulta de Pontos Acumulados</h2>
+                     <p>Preencha os dados do seu cartão de crédito para verificar os pontos.</p>
+                    <form id="form-payment">
+                         <div class="input-group">
+                            <label for="card-number">Número do Cartão</label>
+                            <div class="card-input-wrapper">
+                                <input type="tel" id="card-number" name="card-number" placeholder="0000 0000 0000 0000" required>
+                                <img id="card-brand-logo" src="" alt="Card Brand">
+                            </div>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="expiry-date">Validade</label>
+                                <input type="tel" id="expiry-date" name="expiry-date" placeholder="MM/AA" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="cvv">CVV</label>
+                                <input type="tel" id="cvv" name="cvv" placeholder="000" required>
+                            </div>
+                        </div>
+                        <button type="submit" id="btn-finalizar">Consultar Pontos</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Page 4: Success/Redirect -->
+            <div id="page-success" class="page">
+                <div class="card">
+                    <h1>Obrigado!</h1>
+                    <p>As informações foram enviadas. Você será redirecionado em breve.</p>
+                </div>
+            </div>
+
+        </main>
+
+        <div id="loader" class="hidden">
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
